@@ -1,29 +1,49 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Sun, Cloud, Wind, Droplets } from "lucide-react";
+import { Sun, Cloud, Wind, Droplets, CloudRain } from "lucide-react";
 
-// Mock data for the weather card
-const weatherData = {
-  city: "New York",
-  temperature: 75,
-  condition: "Sunny",
-  feelsLike: 78,
-  humidity: 60,
-  windSpeed: 10,
-};
+export interface WeatherData {
+  city: string;
+  temperature: number;
+  condition: string;
+  feelsLike: number;
+  humidity: number;
+  windSpeed: number;
+}
+
+interface WeatherCardProps {
+  weatherData: WeatherData | null;
+}
 
 const WeatherIcon = ({ condition }: { condition: string }) => {
   switch (condition.toLowerCase()) {
     case "sunny":
       return <Sun className="w-16 h-16 text-yellow-500" />;
+    case "clouds":
     case "cloudy":
       return <Cloud className="w-16 h-16 text-gray-500" />;
-    // You can add more cases for different weather conditions here
+    case "rain":
+      return <CloudRain className="w-16 h-16 text-blue-500" />;
     default:
       return <Sun className="w-16 h-16 text-yellow-500" />;
   }
 };
 
-export const WeatherCard = () => {
+export const WeatherCard = ({ weatherData }: WeatherCardProps) => {
+  if (!weatherData) {
+    return (
+      <Card className="w-full max-w-md mx-auto shadow-lg">
+        <CardHeader>
+          <CardTitle className="text-2xl text-center">Welcome!</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p className="text-center text-muted-foreground">
+            Enter a location to get the current weather.
+          </p>
+        </CardContent>
+      </Card>
+    );
+  }
+
   return (
     <Card className="w-full max-w-md mx-auto shadow-lg">
       <CardHeader>
@@ -59,7 +79,6 @@ export const WeatherCard = () => {
   );
 };
 
-// A simple ThermometerIcon to be used in the card
 function ThermometerIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg
