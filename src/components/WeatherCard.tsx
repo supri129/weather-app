@@ -30,18 +30,7 @@ const WeatherIcon = ({ condition }: { condition: string }) => {
 
 export const WeatherCard = ({ weatherData }: WeatherCardProps) => {
   if (!weatherData) {
-    return (
-      <Card className="w-full max-w-md mx-auto shadow-lg">
-        <CardHeader>
-          <CardTitle className="text-2xl text-center">Welcome!</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p className="text-center text-muted-foreground">
-            Enter a location to get the current weather.
-          </p>
-        </CardContent>
-      </Card>
-    );
+    return null;
   }
 
   return (
