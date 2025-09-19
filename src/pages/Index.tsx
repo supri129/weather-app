@@ -3,6 +3,7 @@ import { WeatherCard, WeatherData } from "@/components/WeatherCard";
 import { LocationSearch } from "@/components/LocationSearch";
 import { MadeWithDyad } from "@/components/made-with-dyad";
 import { showError } from "@/utils/toast";
+import { ThemeToggle } from "@/components/ThemeToggle"; // Import ThemeToggle
 
 const Index = () => {
   const [weatherData, setWeatherData] = useState<WeatherData | null>(null);
@@ -26,6 +27,9 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex flex-col items-center justify-center p-4">
+      <div className="absolute top-4 right-4">
+        <ThemeToggle />
+      </div>
       <div className="w-full max-w-md">
         <h1 className="text-4xl font-bold text-center mb-8 text-gray-800 dark:text-gray-200">
           Weather App
