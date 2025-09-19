@@ -99,3 +99,12 @@
     @apply bg-background text-foreground;
   }
 }
+
+@keyframes flicker {
+  0%, 100% { background-color: hsl(var(--background)); }
+  50% { background-color: hsl(var(--background) / 0.9); } /* Slightly darker/lighter */
+}
+
+.flickering-background {
+  animation: flicker 2s infinite alternate;
+}
