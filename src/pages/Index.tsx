@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { WeatherCard, WeatherData } from "@/components/WeatherCard";
 import { LocationSearch } from "@/components/LocationSearch";
-import { MadeWithDyad } from "@/components/made-with-dyad";
 import { showError } from "@/utils/toast";
 import { ThemeToggle } from "@/components/ThemeToggle"; // Import ThemeToggle
 
@@ -36,9 +35,6 @@ const Index = () => {
         </h1>
         <LocationSearch onSearch={handleSearch} />
         <WeatherCard weatherData={weatherData} />
-      </div>
-      <div className="absolute bottom-0 right-0 p-4">
-        <MadeWithDyad />
       </div>
     </div>
   );
